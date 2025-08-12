@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bora Jogar? 🎮</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #FF6B6B;
+      --secondary: #4ECDC4;
+      --accent: #45B7D1;
+      --bg1: #667eea;
+      --bg2: #764ba2;
+      --white: #ffffff;
+      --text: #2d3436;
+    }
+    
+    * { box-sizing: border-box; }
+    
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+    
+    .game-invite {
+      background: var(--white);
+      border-radius: 30px;
+      padding: 60px 40px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+      width: 100%;
+      position: relative;
+      animation: slideIn 0.8s ease-out;
+    }
+    
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    
+    .game-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-20px);
+      }
+      60% {
+        transform: translateY(-10px);
+      }
+    }
+    
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 36px;
+      color: var(--primary);
+      margin: 0 0 15px 0;
+    }
+    
+    .subtitle {
+      font-size: 18px;
+      color: var(--text);
+      margin-bottom: 30px;
+      opacity: 0.8;
+    }
+    
+    .game-options {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 40px 0;
+    }
+    
+    .game-btn {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .accept-btn {
+      background: var(--secondary);
+      color: var(--white);
+      box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);
+    }
+    
+    .accept-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(78, 205, 196, 0.6);
+    }
+    
+    .decline-btn {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid #ddd;
+    }
+    
+    .decline-btn:hover {
+      background: #f8f9fa;
+      transform: translateY(-2px);
+    }
+    
+    .game-list {
+      margin: 30px 0;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 15px;
+    }
+    
+    .game-list h3 {
+      margin: 0 0 15px 0;
+      color: var(--accent);
+      font-size: 20px;
+    }
+    
+    .game-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    
+    .tag {
+      background: var(--accent);
+      color: var(--white);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      animation: fadeInUp 0.5s ease-out forwards;
+      opacity: 0;
+    }
+    
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+    }
+    
+    .floating-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    
+    .floating {
+      position: absolute;
+      font-size: 30px;
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-20px) rotate(180deg);
+      }
+    }
+    
+    .floating:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+    .floating:nth-child(2) { top: 60%; left: 80%; animation-delay: 2s; }
+    .floating:nth-child(3) { top: 80%; left: 20%; animation-delay: 4s; }
+    .floating:nth-child(4) { top: 30%; left: 70%; animation-delay: 1s; }
+    
+    .response-message {
+      display: none;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 20px;
+      font-weight: 600;
+    }
+    
+    .response-message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .response-message.decline {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .discord-link {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 24px;
+      background: #5865F2;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .discord-link:hover {
+      background: #4752C4;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(88, 101, 242, 0.4);
+    }
+    
+    @media (max-width: 600px) {
+      .game-invite {
+        padding: 40px 20px;
+        margin: 10px;
+      }
+      
+      h1 {
+        font-size: 28px;
+      }
+      
+      .game-options {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .game-btn {
+        width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-elements">
+    <div class="floating">🎮</div>
+    <div class="floating">🎯</div>
+    <div class="floating">⚡</div>
+    <div class="floating">🏆</div>
+  </div>
+  
+  <div class="game-invite">
+    <div class="game-icon">🎮</div>
+    <h1>Bora Jogar?</h1>
+    <p class="subtitle">Tá afim de perder umas partidas comigo? 😄</p>
+    
+        
+    <div class="game-options">
+      <button class="game-btn accept-btn" onclick="acceptInvite()">Bora! 🚀</button>
+      <button class="game-btn decline-btn" onclick="declineInvite()">Agora não 😅</button>
+    </div>
+    
+    <div id="responseMessage" class="response-message"></div>
+  </div>
+
+  <script>
+    const DISCORD_LINK = "https://discord.gg/mDDG9xyTad"; // Substitua pelo seu link do Discord
+    
+    function acceptInvite() {
+      const message = document.getElementById('responseMessage');
+      message.className = 'response-message success';
+      message.innerHTML = `
+        🎉 Boa! Clica no link abaixo pra entrar no nosso servidor!<br>
+        <a href="${DISCORD_LINK}" target="_blank" class="discord-link">Entrar no Discord</a>
+      `;
+      message.style.display = 'block';
+      
+      // Animação de confete
+      createConfetti();
+      
+      // Desabilita os botões
+      document.querySelectorAll('.game-btn').forEach(btn => btn.disabled = true);
+    }
+    
+    function declineInvite() {
+      const message = document.getElementById('responseMessage');
+      message.className = 'response-message decline';
+      message.innerHTML = 'Tudo bem! Quando quiser jogar, é só chamar! 🎮';
+      message.style.display = 'block';
+      
+      // Desabilita os botões
+      document.querySelectorAll('.game-btn').forEach(btn => btn.disabled = true);
+    }
+    
+    function createConfetti() {
+      const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FECA57'];
+      
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.style.position = 'fixed';
+        confetti.style.width = '10px';
+        confetti.style.height = '10px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.top = '-10px';
+        confetti.style.borderRadius = '50%';
+        confetti.style.pointerEvents = 'none';
+        confetti.style.zIndex = '1000';
+        
+        document.body.appendChild(confetti);
+        
+        const animation = confetti.animate([
+          { transform: 'translateY(-10px) rotate(0deg)', opacity: 1 },
+          { transform: `translateY(${window.innerHeight + 10}px) rotate(360deg)`, opacity: 0 }
+        ], {
+          duration: Math.random() * 2000 + 1000,
+          easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+        });
+        
+        animation.onfinish = () => confetti.remove();
+      }
+    }
+    
+    // Adiciona efeito hover nos tags
+    document.querySelectorAll('.tag').forEach(tag => {
+      tag.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.1)';
+      });
+      tag.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
+      });
+    });
+  </script>
+</body>
+</html>
